@@ -12,7 +12,7 @@ application:
 services:
   wekandb:
     # upstream: mongo:7
-    image: registry.lazycat.cloud/czyt/library/mongo:3d82d2d84ed0e682
+    image: registry.lazycat.cloud/czyt/library/mongo:cf3da69dae46fea6
     command: mongod --logpath /dev/null --oplogSize 128 --quiet
     binds:
       - /lzcapp/var/db:/data/db
@@ -23,8 +23,8 @@ services:
         - mongosh --eval "db.adminCommand('ping')"
       start_period: 30s
   wekan:
-    # upstream: ghcr.io/wekan/wekan:v13.58
-    image: registry.lazycat.cloud/czyt/wekan/wekan:f5e53e22a359ec8a
+    # upstream: ghcr.io/wekan/wekan:v13.60
+    image: registry.lazycat.cloud/czyt/wekan/wekan:7adabb00c598ec19
     environment:
       - WRITABLE_PATH=/data
       - MONGO_URL=mongodb://wekandb:27017/wekan
