@@ -23,8 +23,8 @@ services:
         - mongosh --eval "db.adminCommand('ping')"
       start_period: 30s
   wekan:
-    # upstream: ghcr.io/wekan/wekan:v13.75
-    image: registry.lazycat.cloud/czyt/wekan/wekan:052e4ae5a486eebc
+    # upstream: ghcr.io/wekan/wekan:v13.78
+    image: registry.lazycat.cloud/czyt/wekan/wekan:0ba517e60bfcf1c5
     environment:
       - WRITABLE_PATH=/data
       - MONGO_URL=mongodb://wekandb:27017/wekan
